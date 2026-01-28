@@ -1,0 +1,77 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LINE OA 開啟測試頁</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; padding: 20px; line-height: 1.6; }
+    .card { max-width: 520px; margin: 0 auto; border: 1px solid #ddd; border-radius: 14px; padding: 18px; }
+    .btn { display:block; text-decoration:none; text-align:center; padding:14px 16px; border-radius: 12px; margin: 10px 0; font-weight: 700; }
+    .primary { background:#06C755; color:#fff; }
+    .secondary { background:#111; color:#fff; }
+    .hint { font-size: 14px; color:#444; }
+    code { background:#f6f6f6; padding:2px 6px; border-radius:6px; }
+    img { max-width: 260px; width: 100%; height: auto; border: 1px solid #eee; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>LINE 官方帳號開啟測試</h2>
+    <p class="hint">
+      1) 先把下面的 <code>@momoshop</code> 改成門市 LINE OA（例如 <code>@abc1234</code>）。<br>
+      2) 用手機開這頁後，點按鈕看會不會跳到 LINE App。
+    </p>
+
+    <hr>
+
+    <!-- 你要改的地方：@YOUR_OA_ID -->
+    <script>
+      const OA_ID = "@momoshop";      // 例如：@abc1234
+      const sid   = "ABC123";           // 模擬一次性識別碼（之後你可以換成真的）
+      const base  = `https://line.me/R/ti/p/${encodeURIComponent(OA_ID)}`;
+      const urlA  = `${base}?source=rx_web&sid=${encodeURIComponent(sid)}`;
+
+      // 預填訊息（使用者按送出即可）
+      const msg = `您好，我是透過線上處方系統來的。\n識別碼：${sid}\n想預約領藥，謝謝！`;
+      const urlB = `https://line.me/R/oaMessage/${encodeURIComponent(OA_ID)}/${encodeURIComponent(msg)}`;
+
+      // 放到頁面上
+      window.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("openA").href = urlA;
+        document.getElementById("openB").href = urlB;
+        document.getElementById("rawA").textContent = urlA;
+        document.getElementById("rawB").textContent = urlB;
+
+        // QR Code（當備援/桌機用；用第三方產生 QR 圖）
+        const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=" + encodeURIComponent(urlA);
+        document.getElementById("qr").src = qrUrl;
+      });
+    </script>
+
+    <a id="openA" class="btn primary" href="#">
+      🟢 方式 A：打開 A 藥局 LINE OA（帶 sid）
+    </a>
+
+    <a id="openB" class="btn secondary" href="#">
+      ✉️ 方式 B：打開對話並預填訊息（最像實務）
+    </a>
+
+    <p class="hint">若按鈕沒反應，你也可以直接複製連結貼到 LINE/瀏覽器測：</p>
+    <p class="hint"><b>A 連結：</b><br><code id="rawA"></code></p>
+    <p class="hint"><b>B 連結：</b><br><code id="rawB"></code></p>
+
+    <hr>
+
+    <p class="hint"><b>QR Code（備援/桌機用）：</b></p>
+    <img id="qr" alt="QR Code" />
+
+    <p class="hint">
+      小提醒：手機上「自己掃自己」不方便，所以手機版以按鈕為主；QR Code 通常給桌機/海報用。
+    </p>
+  </div>
+</body>
+</html>
+
+
